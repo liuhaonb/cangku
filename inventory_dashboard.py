@@ -74,10 +74,18 @@ def main():
         stock_statuses
     )
     
+    if not selected_categories:
+        st.warning('⚠️ 请至少选择一个物资分类')
+        st.stop()
+    
     filtered_df = df[df['物资分类'].isin(selected_categories)]
     
     if selected_status != '全部':
         filtered_df = filtered_df[filtered_df['库存状态'] == selected_status]
+    
+    if filtered_df.empty:
+        st.info('ℹ️ 当前筛选条件下没有数据')
+        st.stop()
     
     col1, col2, col3, col4 = st.columns(4)
     
